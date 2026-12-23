@@ -36,9 +36,9 @@ def _comfy_tqdm():
 
 
 try:
-    from .comfy_utils import get_sam3d_models_path
+    from .comfy_utils import get_sam3d_models_path, refuse_download
 except ImportError:
-    from comfy_utils import get_sam3d_models_path
+    from comfy_utils import get_sam3d_models_path, refuse_download
 
 
 # HuggingFace repo for SAM3D checkpoints (safetensors format, mmap-friendly)
@@ -207,7 +207,8 @@ class LoadSAM3DModel(io.ComfyNode):
 
     @staticmethod
     def _download_files(target_dir: Path, files: list):
-        """Download specific files from HuggingFace."""
+        """Download specific files from HuggingFace, only when that is allowed."""
+        refuse_download(files, target_dir)
         target_dir.mkdir(parents=True, exist_ok=True)
 
         try:
@@ -241,6 +242,7 @@ class LoadSAM3DModel(io.ComfyNode):
             log.info("DINOv2 safetensors already present")
             return
 
+        refuse_download([target.name], models_dir)
         log.info("Downloading DINOv2 safetensors...")
         hf_hub_download(
             repo_id=REPO_ID,
@@ -263,6 +265,7 @@ class LoadSAM3DModel(io.ComfyNode):
             log.info("MoGe safetensors already present")
             return
 
+        refuse_download([target.name], models_dir)
         log.info("Downloading MoGe safetensors...")
         for fname in ("moge_vitl.safetensors", "moge_vitl_config.json"):
             hf_hub_download(

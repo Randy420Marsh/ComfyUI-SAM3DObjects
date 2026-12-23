@@ -124,7 +124,7 @@ class SAM3D_DepthEstimate(io.ComfyNode):
         # Load MoGe depth model (same pattern as _load_generator / _load_decoder in stages.py)
         from .sam3d.moge import MoGeModel
 
-        moge_path = Path(folder_paths.models_dir) / "sam3dobjects" / "moge_vitl.safetensors"
+        moge_path = Path(depth_model["config_path"]).parent / "moge_vitl.safetensors"     # next to the other models
         log.info("Loading MoGe model from %s...", moge_path)
 
         vram("DepthEstimate: before MoGe from_pretrained")

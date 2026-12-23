@@ -307,6 +307,8 @@ def _download_decoder_files(checkpoint_dir: Path, files: list):
         checkpoint_dir: Directory containing checkpoints (e.g., .../checkpoints/)
         files: List of filenames to download
     """
+    from ..comfy_utils import refuse_download
+    refuse_download(files, checkpoint_dir)
     try:
         from huggingface_hub import hf_hub_download
     except ImportError:

@@ -18,6 +18,8 @@ Three options, in order of speed → reliability:
    python install.py
    ```
 
+> **Models (this fork)**: nothing is downloaded by itself. Put the files of [apozz/sam-3d-objects-safetensors](https://huggingface.co/apozz/sam-3d-objects-safetensors) in `ComfyUI/models/sam3dobjects/`, name another folder in `extra_model_paths.yaml` (`sam3dobjects: ...`), or start ComfyUI once with `SAM3D_DOWNLOAD=1` to let the node fetch them.
+
 > **Please report any problems** you hit during installation or use of my nodes — open a [Discussion](https://github.com/PozzettiAndrea/ComfyUI-SAM3DObjects/discussions) or [Issue](https://github.com/PozzettiAndrea/ComfyUI-SAM3DObjects/issues). Very grateful for your help! 🙏
 
 ---
